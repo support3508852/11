@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HyperFrames Capability Lab</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="tag">Codex + HyperFrames</p>
+      <h1>HyperFrames Capability Lab</h1>
+      <p>一个可直接打开的静态展示台：聚焦「用 Codex 驱动 HyperFrames 做视频生产」的可行能力、流程、命令与 Demo 组合。</p>
+      <div class="hero-actions">
+        <a href="compositions/demo.html" target="_blank" rel="noreferrer">打开 Demo Composition</a>
+        <a href="README.md" target="_blank" rel="noreferrer">查看运行说明</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>A. 功能总览区</h2>
+      <div class="grid cards" id="capability-cards"></div>
+    </section>
+
+    <section>
+      <h2>B. 工作流区</h2>
+      <ol class="workflow">
+        <li>用户给剧本 / 素材 / 网址 / 产品信息。</li>
+        <li>Codex 解析需求、识别素材类型与输出规格。</li>
+        <li>Codex 安装或调用 HyperFrames skills/plugin。</li>
+        <li>Codex 生成 HTML composition（场景、时间线、字幕样式）。</li>
+        <li>HyperFrames preview 进行逐帧预览与节奏检查。</li>
+        <li>HyperFrames lint/inspect 检查时间线和媒体引用。</li>
+        <li>HyperFrames render 输出 MP4/MOV/WebM。</li>
+        <li>产出成片 + 可复用模板 + 多版本改稿脚本。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>C. 命令区（按官方文档与当前环境整理）</h2>
+      <pre id="commands"></pre>
+      <p class="note">注：本容器实测未安装 codex CLI 与 ffmpeg，且外网文档请求返回 403，命令区包含「可执行建议」与「当前环境状态」两部分。</p>
+    </section>
+
+    <section>
+      <h2>D. 示例提示词区（可复制）</h2>
+      <div class="grid prompts" id="prompt-list"></div>
+    </section>
+
+    <section>
+      <h2>E. Demo Composition 区</h2>
+      <p>已提供 12 秒、1080x1920、4 场景的 HTML fallback composition，含标题、字幕、基础动效与 <code>data-start/data-end</code> 时间线属性。</p>
+      <a class="demo-link" href="compositions/demo.html" target="_blank" rel="noreferrer">▶ 预览 demo.html</a>
+    </section>
+  </main>
+
+  <footer>
+    <small>Built for Codex Cloud deployment task · Offline-first fallback enabled.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
