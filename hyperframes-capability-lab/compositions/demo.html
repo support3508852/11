@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HyperFrames Demo Composition</title>
+  <style>
+    body { margin:0; background:#05070f; display:grid; place-items:center; min-height:100vh; color:white; font-family:Inter,sans-serif; }
+    .frame { position:relative; width:360px; aspect-ratio:9/16; overflow:hidden; border:2px solid #31458f; border-radius:18px; background:linear-gradient(160deg,#152557,#070c1b); }
+    .scene { position:absolute; inset:0; padding:22px; opacity:0; transform:translateY(8px); transition:.6s; }
+    .scene.active { opacity:1; transform:translateY(0); }
+    h1{font-size:1.8rem;margin:0 0 .8rem}
+    .sub{font-size:1rem;color:#bbcaf5}
+    .badge{display:inline-block;background:#6ee7ff;color:#062237;padding:.2rem .6rem;border-radius:999px;font-weight:700}
+    .chart{height:160px;display:flex;align-items:flex-end;gap:8px;margin-top:16px}
+    .bar{width:22%;background:linear-gradient(180deg,#65f2ff,#2f59ff);animation:grow 1s ease both}
+    @keyframes grow { from { height:10% } }
+    .caption { position:absolute; left:18px; right:18px; bottom:16px; background:rgba(0,0,0,.45); padding:8px 12px; border-radius:10px; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <div class="frame" data-duration="12" data-resolution="1080x1920">
+    <section class="scene active" data-start="0" data-end="3">
+      <span class="badge">Scene 1 · Hook</span>
+      <h1>3 小时出 1 条可投放短视频？</h1>
+      <p class="sub">Codex + HyperFrames 把“脚本→镜头→字幕→导出”串成流水线。</p>
+      <div class="caption">字幕：先把需求结构化，再自动建时间线。</div>
+    </section>
+    <section class="scene" data-start="3" data-end="6">
+      <span class="badge">Scene 2 · Build</span>
+      <h1>HTML Composition</h1>
+      <p class="sub">场景、字幕、动效全部可编排，可被自然语言反复改稿。</p>
+      <div class="caption">字幕：批量版本广告只改 data 与文案。</div>
+    </section>
+    <section class="scene" data-start="6" data-end="9">
+      <span class="badge">Scene 3 · Insights</span>
+      <h1>数据可视化动画</h1>
+      <div class="chart">
+        <div class="bar" style="height:45%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:95%"></div>
+      </div>
+      <div class="caption">字幕：本月转化率连续四周增长。</div>
+    </section>
+    <section class="scene" data-start="9" data-end="12">
+      <span class="badge">Scene 4 · CTA</span>
+      <h1>Preview → Lint → Render</h1>
+      <p class="sub">确认节奏后直接输出 MP4/MOV/WebM 并沉淀模板。</p>
+      <div class="caption">字幕：下一步接入真实素材目录与自动渲染队列。</div>
+    </section>
+  </div>
+
+  <script>
+    const scenes = [...document.querySelectorAll('.scene')];
+    const start = performance.now();
+    const duration = 12;
+    function tick() {
+      const t = ((performance.now() - start) / 1000) % duration;
+      scenes.forEach((s) => {
+        const from = Number(s.dataset.start);
+        const to = Number(s.dataset.end);
+        s.classList.toggle('active', t >= from && t < to);
+      });
+      requestAnimationFrame(tick);
+    }
+    tick();
+  </script>
+</body>
+</html>
